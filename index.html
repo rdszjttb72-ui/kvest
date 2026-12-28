@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>квестик для моей любимке мрмрмр</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #fff5ed;
+  background:
+    linear-gradient(rgba(13, 25, 25, 0.55), rgba(20, 16, 27, 0.85)),
+    radial-gradient(ellipse at top, #496b58, #172b2b 55%, #171923);
+  overflow-x: hidden;
+}
+
+.fireflies {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fireflies span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff1a8;
+  box-shadow: 0 0 12px 4px #f9e8a0;
+  animation: float 6s infinite ease-in-out;
+}
+
+.fireflies span:nth-child(1) {top: 15%; left: 12%;}
+.fireflies span:nth-child(2) {top: 30%; left: 85%; animation-delay: 1s;}
+.fireflies span:nth-child(3) {top: 70%; left: 20%; animation-delay: 2s;}
+.fireflies span:nth-child(4) {top: 80%; left: 75%; animation-delay: 3s;}
+.fireflies span:nth-child(5) {top: 48%; left: 50%; animation-delay: 1.5s;}
+.fireflies span:nth-child(6) {top: 10%; left: 65%; animation-delay: 2.5s;}
+.fireflies span:nth-child(7) {top: 60%; left: 90%; animation-delay: 4s;}
+
+@keyframes float {
+  0%, 100% {transform: translateY(0); opacity: .3;}
+  50% {transform: translateY(-25px); opacity: 1;}
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 45px 0;
+  text-align: center;
+}
+
+h1 {
+  color: #ffe5c9;
+  font-size: 29px;
+  line-height: 1.3;
+  text-shadow: 0 0 15px #e6b98c;
+}
+
+.subtitle {
+  color: #e9d9c9;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  padding: 25px 20px;
+  border: 1px solid rgba(255, 224, 188, .4);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .10);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 35px rgba(0,0,0,.3);
+}
+
+.progress {
+  height: 7px;
+  background: rgba(255,255,255,.2);
+  border-radius: 20px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #f7d69d;
+  border-radius: 20px;
+  transition: width .4s;
+}
+
+.question-number {
+  color: #f3d6ae;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.question {
+  font-size: 21px;
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(255, 226, 195, .5);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .10);
+  color: #fff7ed;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.answer:hover {
+  background: rgba(255, 225, 190, .25);
+  transform: scale(1.02);
+}
+
+.answer:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+.answer.correct {
+  background: rgba(105, 164, 111, .55);
+  border-color: #b8e8a8;
+}
+
+.answer.wrong {
+  background: rgba(164, 83, 83, .55);
+  border-color: #ffb4a8;
+}
+
+.next {
+  display: none;
+  margin-top: 20px;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 25px;
+  background: #f4d5ad;
+  color: #30251f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.next:hover {
+  background: #ffe8c9;
+}
+
+.result {
+  display: none;
+  animation: appear .8s ease;
+}
+
+.kitten {
+  font-size: 90px;
+  margin: 10px 0;
+  animation: bounce 2s infinite;
+}
+
+.love {
+  font-size: 28px;
+  color: #ffe0c6;
+  text-shadow: 0 0 15px #f2b9a2;
+  margin: 15px 0;
+}
+
+.score {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #fff0dc;
+}
+
+.restart {
+  margin-top: 20px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #f4d5ad;
+  color: #30251f;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@keyframes bounce {
+  0%, 100% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+  color: #ffc4bd;
+  font-size: 20px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="fireflies">
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+
+  <h1>квестик для моей любимке мрмрмр 💗</h1>
+  <p class="subtitle">маленький тестик о нас двоих ✨</p>
+
+  <div class="card" id="quiz">
+
+    <div class="progress">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="question-number" id="number">Вопрос 1 из 10</div>
+    <div class="question" id="question"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <button class="next" id="next" onclick="nextQuestion()">
+      дальше 💗
+    </button>
+
+  </div>
+
+  <div class="card result" id="result">
+    <div class="kitten">🐱</div>
+    <div class="love">я тебя люблю 💗</div>
+    <p>ты прошла наш маленький квестик!</p>
+
+    <div class="score">
+      <div>💗 Правильных ответов: <b id="right"></b></div>
+      <div>🥺 Неправильных ответов: <b id="wrong"></b></div>
+      <div>✨ Всего вопросов: 10</div>
+    </div>
+
+    <p style="color:#f5d9c4; margin-top:20px;">
+      ты моё самое любимое солнышко!
+    </p>
+
+    <button class="restart" onclick="restartQuiz()">
+      пройти ещё раз 💞
+    </button>
+  </div>
+
+  <div class="heart">✦ наши маленькие моменты ✦</div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "когда мы познакомились?",
+    a: ["А) осенью", "Б) зимой", "В) летом"],
+    c: 0
+  },
+  {
+    q: "чо я лублу покушат",
+    a: ["А) гавно", "Б) селедка", "В) булидак"],
+    c: 2
+  },
+  {
+    q: "мое любимое аниме",
+    a: ["А) очень приятно бог", "Б) Ванпис", "В) блич"],
+    c: 1
+  },
+  {
+    q: "мы много спим и все равно..",
+    a: ["А) не высыпаемся", "Б) не кушаем", "В) не играем"],
+    c: 0
+  },
+  {
+    q: "что мы смотрели больше всего",
+    a: ["А) мультфильмы", "Б) фильмы", "В) Аниме"],
+    c: 0
+  },
+  {
+    q: "что бы я сделал в первую очередь приехав к тебе",
+    a: ["А) вот взят…", "Б) пацеловал цьомк и всо", "В) пакушот"],
+    c: 0
+  },
+  {
+    q: "мы очень любим эта и в последнее время делаем эта много",
+    a: ["А) срат писят", "Б) патягусе", "В) игрульке"],
+    c: 2
+  },
+  {
+    q: "кем я хотел стать изначально по профессии",
+    a: ["А) фермер", "Б) что то связанное с медициной", "В) дотер"],
+    c: 1
+  },
+  {
+    q: "насколько часто мы говорим люблю друг другу",
+    a: ["А) очень многа", "Б) не говорим ваще", "В) попи пися"],
+    c: 0
+  },
+  {
+    q: "что бы я выбрал кофе или чай",
+    a: ["А) чай", "Б) кофе", "В) кола"],
+    c: 2
+  }
+];
+
+let current = 0;
+let correct = 0;
+let incorrect = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+
+  const item = questions[current];
+
+  document.getElementById("number").textContent =
+    `Вопрос ${current + 1} из ${questions.length}`;
+
+  document.getElementById("question").textContent = item.q;
+
+  document.getElementById("progress").style.width =
+    (current / questions.length * 100) + "%";
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  item.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+
+    button.onclick = () => chooseAnswer(index, button);
+
+    answers.appendChild(button);
+  });
+
+  document.getElementById("next").style.display = "none";
+}
+
+function chooseAnswer(index, button) {
+  if (answered) return;
+  answered = true;
+
+  const item = questions[current];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+
+    if (i === item.c) {
+      btn.classList.add("correct");
+    }
+  });
+
+  if (index === item.c) {
+    correct++;
+  } else {
+    incorrect++;
+    button.classList.add("wrong");
+  }
+
+  const next = document.getElementById("next");
+  next.style.display = "inline-block";
+
+  next.textContent =
+    current === questions.length - 1 ? "узнать результат 💗" : "дальше 💗";
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("progress").style.width = "100%";
+
+  document.getElementById("right").textContent = correct;
+  document.getElementById("wrong").textContent = incorrect;
+}
+
+function restartQuiz() {
+  current = 0;
+  correct = 0;
+  incorrect = 0;
+
+  document.getElementById("quiz").style.display = "block";
+  document.getElementById("result").style.display = "none";
+
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
